@@ -1,8 +1,11 @@
+import QtQuick
 import QtQuick3D
+import "../theme"
 
 SceneEnvironment {
     id: root
     required property var editor
+    readonly property color stageColor: Ui.stage(editor ? editor.backgroundColor : "#15191F")
     backgroundMode: SceneEnvironment.Transparent
     antialiasingMode: SceneEnvironment.MSAA
     antialiasingQuality: SceneEnvironment.High
@@ -18,7 +21,7 @@ SceneEnvironment {
     depthPrePassEnabled: true
     fog: Fog {
         enabled: true
-        color: root.editor ? Qt.darker(root.editor.backgroundColor, 1.4) : "#101419"
+        color: Ui.plainStage ? root.stageColor : Qt.darker(root.stageColor, 1.4)
         density: 1.0
         depthEnabled: true
         depthNear: 10

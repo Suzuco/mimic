@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "../ui"
-import "../js/theme.js" as Ui
+import "../theme"
 
 Rectangle {
     id: root
@@ -28,6 +28,9 @@ Rectangle {
         anim.seek(best)
     }
     color: Ui.surface
+    radius: Ui.cardRadius
+    border.width: Ui.cards ? 1 : 0
+    border.color: Ui.borderSoft
     Row {
         height: 44
         x: 12
@@ -59,7 +62,8 @@ Rectangle {
             model: ["|◀","‹",root.anim.playing ? "Ⅱ" : "▶","›","▶|"]
             delegate: FlatButton {
                 anchors.verticalCenter: parent.verticalCenter
-                text:modelData; accent:index===2
+                text:modelData; accent:index===2 && !Ui.cards
+                active:index===2 && Ui.cards; tool:true
                 tooltip:[qsTr("首帧"),qsTr("上一关键帧"),qsTr("播放 / 暂停  Space"),qsTr("下一关键帧"),qsTr("末帧")][index]
                 onClicked: {
                     if(index===2) root.studio.togglePlay()
@@ -105,7 +109,8 @@ Rectangle {
     Rectangle {
         id: ruler
         y:44; width:parent.width; height:27
-        color:Ui.bgSoft
+        color:"transparent"
+        Rectangle { anchors.fill:parent; anchors.leftMargin:root.border.width; anchors.rightMargin:root.border.width; color:Ui.bgSoft }
         Text { x:18; anchors.verticalCenter:parent.verticalCenter; text:qsTr("轨道"); color:Ui.textSecondary; font.pixelSize: Ui.captionSize }
         Repeater {
             model: Math.floor(root.duration/root.step)+1
@@ -129,7 +134,7 @@ Rectangle {
         }
     }
     Item {
-        y:71; width:parent.width; height:parent.height-y
+        y:71; width:parent.width; height:parent.height-y-Ui.rowInset
         Repeater {
             model:Math.floor(root.duration/root.step)+1
             Rectangle { x:root.pos(index*root.step); width:1; height:parent.height; color:Ui.borderSoft }
@@ -147,11 +152,15 @@ Rectangle {
                 readonly property bool current: root.studio.target === track.target && root.studio.channel === track.channel
                 readonly property string tint: [Ui.axisX,Ui.axisY,Ui.axisZ]["xyz".indexOf(track.channel.slice(-1))]
                 width: tracks.width; height:30
-                color: current ? Ui.alpha(Ui.accent,.09) : "transparent"
+                color: "transparent"
                 function selectTrack() {
                     if (root.anim.rig.rest[track.target]) root.studio.chooseJoint(track.target)
                     else root.studio.choose(object.id)
                     root.studio.channel=track.channel
+                }
+                Rectangle {
+                    anchors.fill:parent; anchors.leftMargin:Ui.rowInset; anchors.rightMargin:Ui.rowInset
+                    radius:Ui.rowRadius; color:row.current ? Ui.rowActive : "transparent"
                 }
                 Rectangle { width:parent.width; height:1; y:parent.height-1; color:Ui.borderSoft }
                 Rectangle { x:12; width:3; height:14; radius:1; y:8; color:row.tint }
@@ -221,10 +230,10 @@ Rectangle {
         }
     }
     Rectangle {
-        y:44; x:root.pos(root.anim.frame)-.5; height:parent.height-y; width:1
+        y:44; x:root.pos(root.anim.frame)-.5; height:parent.height-y-Ui.rowInset; width:1
         color:Ui.accent
         Rectangle {
-            width:Math.max(24,counter.width+10); x:-width/2; height:23; radius:4
+            width:Math.max(24,counter.width+10); x:-width/2; height:23; radius:Ui.corner(4)
             color:Ui.accent
             Text { id:counter; anchors.centerIn:parent; text:root.anim.frame; color:Ui.inverseText; font.pixelSize: Ui.captionSize; font.bold:true }
         }

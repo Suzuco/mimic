@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "../ui"
-import "../js/theme.js" as Ui
+import "../theme"
 
 Popup {
     id: dialog
@@ -16,7 +16,7 @@ Popup {
     height: form.implicitHeight + 36
     padding: 18
     closePolicy: Popup.CloseOnEscape
-    background: Rectangle { color: Ui.surfaceRaised; radius: 10; border.color: Ui.borderStrong }
+    background: Rectangle { color: Ui.surfaceRaised; radius: Ui.corner(10); border.color: Ui.borderStrong }
 
     function edit(note, source) {
         anim.pause()
@@ -56,8 +56,8 @@ Popup {
                 font.pixelSize: Ui.bodySize
                 color: Ui.text
                 placeholderText: qsTr("描述这段动作的意图…")
-                placeholderTextColor: Ui.textMuted
-                background: Rectangle { radius: 5; color:Ui.bg; border.color:Ui.border }
+                placeholderTextColor: Ui.inactive(Ui.textMuted)
+                background: Rectangle { radius: Ui.corner(5); color:Ui.bg; border.color:Ui.border }
             }
         }
         Row {

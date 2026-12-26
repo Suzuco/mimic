@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import "../js/theme.js" as Ui
+import "../theme"
 
 FlatButton {
     id: root
@@ -28,7 +28,7 @@ FlatButton {
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
         background: Rectangle {
             color: Ui.surfaceRaised
-            radius: 9
+            radius: Ui.corner(9)
             border.width: 1
             border.color: Ui.borderStrong
         }
@@ -77,7 +77,7 @@ FlatButton {
             Rectangle {
                 width: parent.width
                 height: 32
-                radius: 5
+                radius: Ui.corner(5)
                 color: Ui.bgSoft
                 border.width: 1
                 border.color: Ui.borderSoft
@@ -150,7 +150,7 @@ FlatButton {
                 visible: root.mcp && root.mcp.errorString !== ""
                 width: parent.width
                 height: errorLabel.implicitHeight + 14
-                radius: 5
+                radius: Ui.corner(5)
                 color: Ui.alpha(Ui.danger, 0.1)
                 border.width: 1
                 border.color: Ui.alpha(Ui.danger, 0.3)

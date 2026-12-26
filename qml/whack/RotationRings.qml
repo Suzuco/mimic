@@ -1,6 +1,6 @@
 import QtQuick
 import "../js/math3d.js" as M
-import "../js/theme.js" as Ui
+import "../theme"
 
 // A fixed-size gizmo in camera space. Each pair of projected basis vectors
 // describes the same ellipse for painting, picking and measuring the drag.

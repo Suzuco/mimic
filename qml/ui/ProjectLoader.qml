@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import Mimic.Core 1.0
-import "../js/theme.js" as Ui
+import "../theme"
 import "../js/mesh.js" as Mesh
 
 // Keep the current document alive until all meshes are ready and validation
@@ -16,7 +16,7 @@ Popup {
     height: contents.implicitHeight + 40
     padding: 20
     closePolicy: Popup.NoAutoClose
-    background: Rectangle { color:Ui.surfaceRaised; radius:10; border.color:Ui.borderStrong }
+    background: Rectangle { color:Ui.surfaceRaised; radius:Ui.corner(10); border.color:Ui.borderStrong }
 
     property bool busy: false
     property bool animation: false
@@ -117,7 +117,7 @@ Popup {
         Rectangle {
             id: track
             width:parent.width; height:6; radius:3
-            color:Ui.borderStrong; clip:true
+            color:Ui.cards ? Ui.surfaceHigh : Ui.borderStrong; clip:true
             readonly property bool waiting: !loader.project || (loader.count===1 && !loader.completed)
             property real offset: 0
             NumberAnimation on offset {

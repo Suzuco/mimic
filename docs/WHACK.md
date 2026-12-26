@@ -10,6 +10,10 @@ Whack 给 Mimic 模型中的刚体部件、组和骨骼制作动画。一个项�
 
 欢迎页下方和文件菜单共用「最近使用的项目」。两款应用各自保留最近的 10 个项目，设置中可调整为 1–16 个。关闭开关会隐藏列表并暂停记录，重新开启可恢复原列表。「清空列表」只移除记录，项目文件会保留。
 
+点击顶栏齿轮可切换主题，选择会保存，与 Mimic 互不影响。「默认」是深色界面与紫色强调色，「Sage」是灰绿色的卡片界面，说明见[使用手册](MANUAL.md#主题)。
+
+![Sage 主题下的 Whack](images/whack-sage.png)
+
 ![Mimi 与宝箱怪的关键帧时间线](images/whack.png)
 
 按空格播放「发现宝箱了！」。Mimi 探头，宝箱突然张嘴，Mimi 跳起来，尾巴跟着摆动。左下角可切换到循环动作「假装没看见」。两个动作都混合了刚体与骨骼轨道。Mimi 的身体和头部使用刚体轨，箱盖铰链和尾巴骨链驱动蒙皮。第 42 至 58 帧有一条跟随铰链的动作注记。
@@ -155,7 +159,7 @@ Whack 给 Mimic 模型中的刚体部件、组和骨骼制作动画。一个项�
 | `save_annotation` | 传 `content`、`start`、`end`，可传 `from`、`to` 三维坐标、`target` 目标 UUID 和 `sourceId` 原注记 ID。带动作注记 `uuid` 时更新 |
 | `delete_annotation` | 按 `uuid` 删除当前动作中的注记 |
 | `validate_bindings` | 校验所有动作的绑定和键值 |
-| `render_frame`、`render_contact_sheet` | 传 `frame` 或 1 至 6 个 `frames`，返回 PNG 并恢复原播放位置 |
+| `render_frame`、`render_contact_sheet` | 传 `frame` 或 1 至 6 个 `frames`，返回 PNG 并恢复原播放位置。背景仍是默认值 `#15191F` 时使用当前主题的底色 |
 | `save_project`、`export_glb` | 传不含路径的 `fileName`，扩展名分别为 `.whack`、`.glb` |
 | `undo`、`redo` | 撤销或重做 |
 

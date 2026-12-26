@@ -3,7 +3,7 @@ import QtQuick3D
 import "../viewport"
 import "../ui"
 import "../js/math3d.js" as M
-import "../js/theme.js" as Ui
+import "../theme"
 
 Rectangle {
     id: root
@@ -20,10 +20,11 @@ Rectangle {
         property: "viewportAspect"
         value: root.width / Math.max(1,root.height)
     }
+    readonly property color stageColor: Ui.stage(scene.backgroundColor)
     gradient: Gradient {
-        GradientStop { position: 0; color: Qt.lighter(root.scene.backgroundColor,1.32) }
-        GradientStop { position: .5; color: root.scene.backgroundColor }
-        GradientStop { position: 1; color: Qt.darker(root.scene.backgroundColor,1.65) }
+        GradientStop { position: 0; color: Ui.plainStage ? root.stageColor : Qt.lighter(root.stageColor,1.32) }
+        GradientStop { position: .5; color: root.stageColor }
+        GradientStop { position: 1; color: Ui.plainStage ? root.stageColor : Qt.darker(root.stageColor,1.65) }
     }
 
     View3D {
@@ -133,7 +134,7 @@ Rectangle {
                 x: projected.x; y: projected.y-height
                 visible: projected.z>0
                 width: Math.min(220,caption.implicitWidth+16); height:caption.height+10
-                radius: 6; color:Ui.alpha(Ui.surfaceRaised,.9); border.color:Ui.info
+                radius: Ui.corner(6); color:Ui.alpha(Ui.surfaceRaised,.9); border.color:Ui.info
                 MouseArea {
                     anchors.fill:parent
                     enabled:root.tab===2
@@ -156,7 +157,7 @@ Rectangle {
         Repeater {
             model: root.tab===1 ? [] : [["select",qsTr("选择 (Q)")],["move",qsTr("移动 (W)")],["rotate",qsTr("旋转 (E)")],["scale",qsTr("缩放 (R)")]]
             delegate: IconButton {
-                icon: modelData[0]; tooltip: modelData[1]
+                icon: modelData[0]; tooltip: modelData[1]; tool: true
                 active: root.scene.transformTool === modelData[0]
                 onClicked: root.scene.setTransformTool(modelData[0])
             }
@@ -183,4 +184,5 @@ Rectangle {
         font.pixelSize: Ui.captionSize
         color: root.anim.poseModified ? Ui.accent : Ui.textMuted
     }
+    CardFrame { visible: Ui.cards && !root.capture }
 }

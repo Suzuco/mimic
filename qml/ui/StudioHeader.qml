@@ -1,5 +1,5 @@
 import QtQuick
-import "../js/theme.js" as Ui
+import "../theme"
 
 Rectangle {
     id: bar
@@ -21,8 +21,8 @@ Rectangle {
     function showConnection() { connection.showDetails() }
 
     implicitHeight: Ui.topBarHeight
-    color: Ui.surface
-    Rectangle { width: parent.width; height: 1; anchors.bottom: parent.bottom; color: Ui.borderSoft }
+    color: Ui.barFill
+    Rectangle { width: parent.width; height: 1; anchors.bottom: parent.bottom; color: Ui.barLine }
 
     Row {
         id: left
@@ -30,7 +30,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 12
         BrandLogo { width: 112; height: 31; anchors.verticalCenter: parent.verticalCenter }
-        Row { id: menuRow; spacing: 2; anchors.verticalCenter: parent.verticalCenter }
+        Row { id: menuRow; spacing: Ui.cards ? 6 : 2; anchors.verticalCenter: parent.verticalCenter }
         Rectangle { width: 1; height: 18; color: Ui.border; anchors.verticalCenter: parent.verticalCenter }
         Row {
             anchors.verticalCenter: parent.verticalCenter
@@ -58,7 +58,7 @@ Rectangle {
             visible: bar.modified
             width: 6; height: 6; radius: 3
             anchors.verticalCenter: parent.verticalCenter
-            color: Ui.accent
+            color: Ui.primary
         }
     }
 

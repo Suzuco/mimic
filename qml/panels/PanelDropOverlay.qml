@@ -1,5 +1,5 @@
 import QtQuick
-import "../js/theme.js" as Ui
+import "../theme"
 
 // Translucent drop targets shown while a panel header is dragged. The three
 // zones mirror the host layout: left dock, floating, right dock.
@@ -19,7 +19,8 @@ Item {
         y: 0
         width: parent.width * 0.28
         height: parent.height
-        color: root.target === "left" ? Ui.alpha(Ui.accent, 0.24)
+        radius: Ui.cardRadius
+        color: root.target === "left" ? Ui.alpha(Ui.accent, Ui.cards ? 0.12 : 0.24)
                                       : Ui.alpha(Ui.surfaceRaised, 0.72)
         border.width: 1
         border.color: root.target === "left" ? Ui.accent : Ui.borderSoft
@@ -36,8 +37,8 @@ Item {
         anchors.centerIn: parent
         width: parent.width * 0.4
         height: 86
-        radius: 10
-        color: root.target === "float" ? Ui.alpha(Ui.accent, 0.22)
+        radius: Ui.corner(10)
+        color: root.target === "float" ? Ui.alpha(Ui.accent, Ui.cards ? 0.12 : 0.22)
                                        : Ui.alpha(Ui.surfaceRaised, 0.72)
         border.width: 1
         border.color: root.target === "float" ? Ui.accent : Ui.borderSoft
@@ -55,7 +56,8 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: parent.width * 0.28
-        color: root.target === "right" ? Ui.alpha(Ui.accent, 0.24)
+        radius: Ui.cardRadius
+        color: root.target === "right" ? Ui.alpha(Ui.accent, Ui.cards ? 0.12 : 0.24)
                                        : Ui.alpha(Ui.surfaceRaised, 0.72)
         border.width: 1
         border.color: root.target === "right" ? Ui.accent : Ui.borderSoft

@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Controls
 import "../../ui"
-import "../../js/theme.js" as Ui
+import "../../theme"
 import "../../js/materials.js" as Materials
 
 Column {
@@ -113,7 +113,7 @@ Column {
             parent: library
             anchors.fill: parent
             z: -1
-            radius: 6
+            radius: Ui.corner(6)
             color: Ui.bg
             border.color: Ui.borderSoft
         }
@@ -136,7 +136,7 @@ Column {
             readonly property var modelData: root.editor.materials[index]
             width: library.width - (library.count > library.rows ? 12 : 0)
             height: library.rowHeight
-            radius: 6
+            radius: Ui.corner(6)
             color: root.editor && root.editor.activeMaterialId === modelData.id
                    ? Ui.accentSoft : (materialHover.hovered ? Ui.surfaceHover : Ui.bgSoft)
             border.width: 1
@@ -147,11 +147,11 @@ Column {
                 x: 8
                 width: 16
                 height: 16
-                radius: 4
+                radius: Ui.corner(4)
                 anchors.verticalCenter: parent.verticalCenter
                 color: modelData.color
                 border.width: 1
-                border.color: Ui.alpha("#FFFFFF", 0.18)
+                border.color: Ui.hairlineAt(0.18)
             }
             Text {
                 anchors.left: parent.left
@@ -388,7 +388,7 @@ Column {
             visible: !!root.mat
             width: parent.width
             height: 92
-            radius: 6
+            radius: Ui.corner(6)
             color: Ui.bg
             border.width: 1
             border.color: Ui.borderSoft

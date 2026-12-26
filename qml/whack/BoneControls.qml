@@ -1,6 +1,6 @@
 import QtQuick
 import "../ui"
-import "../js/theme.js" as Ui
+import "../theme"
 
 Column {
     id: root

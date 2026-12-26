@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "../ui"
-import "../js/theme.js" as Ui
+import "../theme"
 
 Column {
     id: root
@@ -10,26 +10,27 @@ Column {
     property bool sources: false
     spacing: 7
     Row {
-        x: 9; spacing: 6
+        x: Ui.cards ? Ui.rowInset : 9; spacing: 6
         FlatButton {
-            text:qsTr("当前动作"); compact:true; active:!root.sources
+            text:qsTr("当前动作"); compact:true; tool:true; active:!root.sources
             onClicked: root.sources=false
         }
         FlatButton {
-            text:qsTr("Mimic 原注记"); compact:true; active:root.sources
+            text:qsTr("Mimic 原注记"); compact:true; tool:true; active:root.sources
             onClicked: root.sources=true
         }
     }
     Row {
-        x: 10; spacing: 6
+        x: Ui.cards ? Ui.rowInset : 10; spacing: 6
         FlatButton {
-            width:root.width-58; icon:"plus"
+            width:root.width-(Ui.cards ? 48 : 58); icon:"plus"
             text: qsTr("在当前帧添加注记")
             enabled: !root.anim.poseModified
             onClicked: root.dialog.edit(null,null)
         }
         IconButton {
             icon: "annotation"
+            tool: true
             active: root.anim.showNotes
             tooltip: qsTr("显示动作注记")
             onClicked: root.anim.showNotes = !root.anim.showNotes
@@ -37,14 +38,15 @@ Column {
     }
     ListView {
         id: list
-        width: parent.width
+        x: Ui.rowInset
+        width: parent.width - 2*x
         height: Math.max(0,root.height-y)
         clip: true
         model: root.sources ? (root.anim.scene?.annotations || []) : root.anim.annotations
         ScrollBar.vertical: ScrollBar {}
         delegate: Rectangle {
             id: entry
-            width: list.width; height: 66
+            width: list.width; height: 66; radius: Ui.rowRadius
             property var note: modelData
             color: !root.sources && root.anim.frame>=note.start && root.anim.frame<=note.end
                    ? Ui.accentSoft : index%2 ? Ui.bgSoft : Ui.surface

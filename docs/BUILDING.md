@@ -83,6 +83,7 @@ ctest --preset dev --output-on-failure
 - `mimic_material_qml`：材质库创建/共享、材质字段与贴图 URL。
 - `mimic_fileformats_qml`：OBJ/ASCII FBX 的 UV、材质、贴图、层级与骨骼蒙皮转换。
 - `mimic_help_qml`：快捷键/关于/开源许可证页的模式切换和许可证文本加载。
+- `mimic_theme_qml`：各主题的键一致、默认外观不变、Whack 的配色、切换与偏好设置。
 - `mimic_fbx_binary`、`mimic_glb_binary`：二进制 FBX 夹具与 GLB 读写往返。
 - `studio_ui_qml` 验证欢迎入口、MCP 连接详情和两个主视口的公共操作。
 - `origin_qml` 验证原点补偿与 IK。`animator_qml`、`whack_ui_qml`、`whack_export_qml` 验证动作、曲线、多圈旋转与 GLB 采样。

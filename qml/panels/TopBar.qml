@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "../ui"
-import "../js/theme.js" as Ui
+import "../theme"
 
 Item {
     id: root

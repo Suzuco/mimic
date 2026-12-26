@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import "../js/theme.js" as Ui
+import "../theme"
 
 Popup {
     id: root
@@ -10,6 +10,10 @@ Popup {
     property string mode: "system" // system | preferences
     signal closeRequested()
     signal resetPanelLayoutRequested()
+    signal themeRequested(string name)
+    // One entry per table in theme/themes.js.
+    readonly property var themes: [{ name: "mimic", label: qsTr("默认") },
+                                   { name: "sage", label: "Sage" }]
 
     parent: Overlay.overlay
     x: parent ? Math.round((parent.width - width) / 2) : 0
@@ -22,7 +26,7 @@ Popup {
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
     background: Rectangle {
         color: Ui.surfaceRaised
-        radius: 12
+        radius: Ui.corner(12)
         border.width: 1
         border.color: Ui.borderStrong
     }
@@ -113,6 +117,28 @@ Popup {
                 }
             }
 
+        }
+
+        Item {
+            visible: root.mode === "preferences"
+            width: parent.width
+            height: 26
+            Text {
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                text: qsTr("主题")
+                color: Ui.textSecondary
+                font.family: Ui.fontFamily
+                font.pixelSize: Ui.bodySize
+            }
+            SegmentedControl {
+                anchors.right: parent.right
+                model: root.themes
+                currentIndex: Math.max(0, root.themes.findIndex(function(theme) {
+                    return theme.name === Ui.name
+                }))
+                onActivated: function(index) { root.themeRequested(root.themes[index].name) }
+            }
         }
 
         Column {

@@ -5,7 +5,7 @@ import QtQuick.Layouts
 import "." as Whack
 import Mimic.Core 1.0
 import "../ui"
-import "../js/theme.js" as Ui
+import "../theme"
 import "../viewport" as Viewport
 import "DioramaClips.js" as Demo
 import "Project.js" as Project
@@ -17,7 +17,7 @@ ApplicationWindow {
     id: studio
     readonly property var shell: studio
     width: 1440; height: 900; minimumWidth: 1160; minimumHeight: 740
-    visible: true; color: Ui.borderSoft
+    visible: true; color: Ui.cards ? Ui.bg : Ui.borderSoft
     title: "Whack — "+projectName+(anim.dirty ? " •" : "")
     property bool textEntryActive: false
     property url savedUrl
@@ -49,6 +49,7 @@ ApplicationWindow {
         fileIo: io
         mode: "preferences"
         onCloseRequested: close()
+        onThemeRequested: function(name) { Ui.choose(name) }
     }
     TextureStore { id: assets }
     TextureDialog { id: textures; anim:studio.animator; store:assets }
@@ -305,10 +306,11 @@ ApplicationWindow {
     Toast { id:toast; y:64; visible:!stage.capture && opacity > .01 }
     component LabelText: Text { color:Ui.textSecondary; font.pixelSize: Ui.bodySize; elide:Text.ElideRight }
     component Heading: LabelText { color:Ui.text; font.weight: Ui.headingWeight; font.pixelSize: Ui.headingSize }
+    component Panel: Rectangle { color:Ui.surface; radius:Ui.cardRadius; border.width:Ui.cards ? 1 : 0; border.color:Ui.borderSoft }
     component Rule: Rectangle { color:Ui.border; width:parent.width; height:1 }
 
     ColumnLayout {
-        anchors.fill:parent; spacing:1
+        anchors.fill:parent; spacing:Ui.cards ? 0 : 1
         StudioHeader {
             id: header
             Layout.fillWidth: true
@@ -339,6 +341,7 @@ ApplicationWindow {
                 },
                 FlatButton {
                     enabled: anim.loaded && studio.tab!==2 && !anim.poseModified
+                    tool: true
                     active: anim.autoKey
                     text: qsTr("自动关键帧")
                     tooltip: qsTr("编辑变换后自动记录")
@@ -401,9 +404,10 @@ ApplicationWindow {
         }
         RowLayout {
             enabled: anim.loaded
-            Layout.fillWidth:true; Layout.fillHeight:true; spacing:1
-            Rectangle {
-                Layout.preferredWidth:232; Layout.fillHeight:true; color:Ui.surface
+            Layout.fillWidth:true; Layout.fillHeight:true; spacing:Math.max(1,Ui.gap)
+            Layout.leftMargin:Ui.margin; Layout.rightMargin:Ui.margin
+            Panel {
+                Layout.preferredWidth:232; Layout.fillHeight:true
                 ColumnLayout {
                     anchors.fill:parent; spacing:0
                     SegmentedControl {
@@ -422,6 +426,7 @@ ApplicationWindow {
                         id: joints
                         visible: studio.tab===1
                         Layout.fillWidth:true; Layout.fillHeight:true; clip:true
+                        Layout.leftMargin:Ui.rowInset; Layout.rightMargin:Ui.rowInset
                         model: anim.rig.ordered
                         ScrollBar.vertical: ScrollBar {}
                         currentIndex: anim.joint ? anim.rig.ordered.indexOf(anim.joint) : -1
@@ -431,7 +436,7 @@ ApplicationWindow {
                             text: qsTr("此场景没有骨架")
                         }
                         delegate: Rectangle {
-                            width:joints.width; height:30
+                            width:joints.width; height:30; radius:Ui.rowRadius
                             color: anim.boneTarget===modelData.uuid ? Ui.accentSoft : "transparent"
                             Icon { x:12; anchors.verticalCenter:parent.verticalCenter; name:"bone"; size:14; color:Ui.accentBright }
                             LabelText {
@@ -443,6 +448,7 @@ ApplicationWindow {
                     }
                     ListView {
                         id:tree; visible:studio.tab===0; Layout.fillWidth:true; Layout.fillHeight:true; clip:true
+                        Layout.leftMargin:Ui.rowInset; Layout.rightMargin:Ui.rowInset
                         model:studio.scene.objectList
                         currentIndex: studio.scene.objectRow(studio.scene.activeObjectId)
                         highlightMoveDuration: 0
@@ -456,7 +462,7 @@ ApplicationWindow {
                             required property string icon
                             required property bool locked
                             required property bool hasSkin
-                            width:tree.width; height:29
+                            width:tree.width; height:29; radius:Ui.rowRadius
                             color:studio.scene.activeObjectId===objectId ? Ui.accentSoft : hit.containsMouse ? Ui.surfaceHover : "transparent"
                             Row {
                                 x:8+14*parent.depth; anchors.verticalCenter:parent.verticalCenter; spacing:6
@@ -483,10 +489,11 @@ ApplicationWindow {
                     }
                     ListView {
                         id:clips; Layout.fillWidth:true; Layout.preferredHeight:Math.min(117,Math.max(66,contentHeight)); clip:true
+                        Layout.leftMargin:Ui.rowInset; Layout.rightMargin:Ui.rowInset; Layout.bottomMargin:Ui.rowInset
                         model:anim.clips
                         ScrollBar.vertical: ScrollBar {}
                         delegate: Rectangle {
-                            width:clips.width; height:32; color:anim.activeClipId===modelData.id ? Ui.accentSoft : "transparent"
+                            width:clips.width; height:32; radius:Ui.rowRadius; color:anim.activeClipId===modelData.id ? Ui.accentSoft : "transparent"
                             LabelText { x:16; anchors.verticalCenter:parent.verticalCenter; width:138; text:"◆   "+modelData.name; color:anim.activeClipId===modelData.id ? Ui.accentBright : Ui.text }
                             LabelText { anchors.right:parent.right; anchors.rightMargin:17; anchors.verticalCenter:parent.verticalCenter; text:modelData.duration+" f" }
                             MouseArea {anchors.fill:parent; onClicked:studio.check(anim.selectClip(modelData.id))}
@@ -504,14 +511,21 @@ ApplicationWindow {
                 onSelected:function(id){studio.choose(id)}
                 onJointSelected:function(uuid){studio.chooseJoint(uuid)}
             }
-            Rectangle {
-                Layout.preferredWidth:285; Layout.fillHeight:true; color:Ui.surface
+            Panel {
+                Layout.preferredWidth:285; Layout.fillHeight:true
                 Flickable {
                     anchors.fill:parent; contentHeight:panel.implicitHeight+32; clip:true
                     ScrollBar.vertical:ScrollBar {}
                     Column {
                         id:panel; x:15; y:14; width:parent.width-30; spacing:10
-                        Heading { width:parent.width; text:studio.tab===2 ? qsTr("动作注记") : studio.tab===1 ? (anim.joint ? anim.joint.name : qsTr("选择骨骼")) : studio.target ? studio.scene.activeObjectData.name : qsTr("选择部件") }
+                        Heading {
+                            width:parent.width; color:Ui.onHeader(Ui.text); bottomPadding:Ui.rowInset
+                            Rectangle {
+                                z:-1; anchors.fill:parent; anchors.margins:-9; anchors.topMargin:-8; anchors.bottomMargin:-2
+                                radius:Ui.pill(6); color:Ui.headerFill
+                            }
+                            text:studio.tab===2 ? qsTr("动作注记") : studio.tab===1 ? (anim.joint ? anim.joint.name : qsTr("选择骨骼")) : studio.target ? studio.scene.activeObjectData.name : qsTr("选择部件")
+                        }
                         BoneControls { studio:shell; visible:!!anim.joint }
                         LabelText {
                             visible:studio.tab===0
@@ -562,9 +576,10 @@ ApplicationWindow {
                 }
             }
         }
-        Timeline { id:timeline; enabled:anim.loaded; anim:studio.animator; studio:shell; Layout.fillWidth:true; Layout.preferredHeight:Math.min(251,studio.height*.28) }
+        Timeline { id:timeline; enabled:anim.loaded; anim:studio.animator; studio:shell; Layout.fillWidth:true; Layout.preferredHeight:Math.min(251,studio.height*.28)
+                   Layout.leftMargin:Ui.margin; Layout.rightMargin:Ui.margin; Layout.topMargin:Ui.gap }
         Rectangle {
-            color:Ui.bgSoft; Layout.fillWidth:true; Layout.preferredHeight:25
+            color:Ui.cards ? Ui.statusFill : Ui.bgSoft; Layout.fillWidth:true; Layout.preferredHeight:25
             LabelText { x:14; anchors.verticalCenter:parent.verticalCenter; font.pixelSize: Ui.captionSize; text:qsTr("空格 播放    ← → 逐帧    Shift + ← → 跳至关键帧    S 记录姿势    拖动菱形调整时间") }
             LabelText { anchors.right:parent.right; anchors.rightMargin:14; anchors.verticalCenter:parent.verticalCenter; text:qsTr("嵌入副本    ·    Whack %1").arg(MIMIC_VERSION); font.pixelSize: Ui.captionSize }
         }

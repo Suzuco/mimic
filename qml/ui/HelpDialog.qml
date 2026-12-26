@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import "../js/theme.js" as Ui
+import "../theme"
 import "../js/shortcuts.js" as Shortcuts
 
 Popup {
@@ -23,7 +23,7 @@ Popup {
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
     background: Rectangle {
         color: Ui.surfaceRaised
-        radius: 12
+        radius: Ui.corner(12)
         border.width: 1
         border.color: Ui.borderStrong
     }
@@ -135,7 +135,8 @@ Popup {
                                 objectName: "shortcutRow-" + section.index + "-" + index
                                 width: section.width
                                 height: Math.max(30, action.implicitHeight + 10, key.implicitHeight + 10)
-                                color: index % 2 === 0 ? Ui.surface : Ui.surfaceHigh
+                                radius: Ui.rowRadius
+                                color: index % 2 === 0 ? Ui.surface : Ui.cards ? Ui.bgSoft : Ui.surfaceHigh
                                 Text {
                                     id: action
                                     anchors.left: parent.left

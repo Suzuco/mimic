@@ -1,6 +1,6 @@
 import QtQuick
 import "../ui"
-import "../js/theme.js" as Ui
+import "../theme"
 
 Column {
     id: root
@@ -44,7 +44,7 @@ Column {
 
     Rectangle {
         width: parent.width
-        height: 131; radius:6; color:Ui.bgSoft
+        height: 131; radius:Ui.corner(6); color:Ui.bgSoft
         Canvas {
             id: graph
             anchors.fill:parent
@@ -55,6 +55,7 @@ Column {
             function py(y) {return height-21-y*span}
             onModeChanged: requestPaint()
             onPointsChanged: requestPaint()
+            Connections { target: Ui; function onTableChanged() { graph.requestPaint() } }
             onPaint: {
                 var c = getContext("2d")
                 c.clearRect(0,0,width,height)

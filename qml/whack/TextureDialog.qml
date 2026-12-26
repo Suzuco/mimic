@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
 import "../ui"
-import "../js/theme.js" as Ui
+import "../theme"
 
 Popup {
     id: dialog
@@ -16,7 +16,7 @@ Popup {
     width: 560
     height: Math.min(540,parent.height-60)
     padding: 18
-    background: Rectangle { color:Ui.surfaceRaised; radius:10; border.color:Ui.borderStrong }
+    background: Rectangle { color:Ui.surfaceRaised; radius:Ui.corner(10); border.color:Ui.borderStrong }
     // Keep row positions stable while replacing or clearing a texture.
     onAboutToShow: {
         problem=""
@@ -60,10 +60,10 @@ Popup {
                     dialog.anim.revision
                     return dialog.anim.editor.materialById[modelData] || {}
                 }
-                width:list.width-12; height:60
+                width:list.width-12; height:60; radius:Ui.rowRadius
                 color:index%2 ? Ui.surface : Ui.bgSoft
                 Rectangle {
-                    x:8; y:8; width:44; height:44; color:mat.color; radius:4
+                    x:8; y:8; width:44; height:44; color:mat.color; radius:Ui.corner(4)
                     Image { anchors.fill:parent; source:mat.texture || ""; sourceSize:Qt.size(88,88); fillMode:Image.PreserveAspectFit }
                 }
                 Column {
@@ -81,7 +81,9 @@ Popup {
                 }
                 Row {
                     anchors.right:parent.right; anchors.rightMargin:8; anchors.verticalCenter:parent.verticalCenter
+                    spacing:Ui.cards ? 6 : 0
                     FlatButton {
+                        height:Ui.cards ? 30 : implicitHeight // its fill shows in a card
                         compact:true; text:mat.texture ? qsTr("替换…") : qsTr("选择…")
                         onClicked: { dialog.targetId=mat.id; picker.open() }
                     }

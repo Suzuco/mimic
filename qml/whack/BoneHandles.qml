@@ -1,6 +1,6 @@
 import QtQuick
 import "../js/math3d.js" as M
-import "../js/theme.js" as Ui
+import "../theme"
 
 // Draw projected joints above the meshes, including occluded controls.
 Item {
@@ -12,8 +12,19 @@ Item {
     anchors.fill: parent
     clip: true
     signal selected(string uuid)
-    onWidthChanged: revision++
-    onHeightChanged: revision++
+    // The view projects with the size of its last frame, so a resize (or a theme
+    // that moves the panels) has to be followed once that frame is drawn.
+    property bool resized: false
+    onWidthChanged: resized = true
+    onHeightChanged: resized = true
+    Connections {
+        target: handlesRoot.Window.window
+        enabled: handlesRoot.resized
+        function onFrameSwapped() {
+            handlesRoot.resized = false
+            handlesRoot.revision++
+        }
+    }
     onVisibleChanged: revision++
     Connections {
         target: handlesRoot.view.camera
@@ -36,7 +47,7 @@ Item {
             visible: start.z>0 && end.z>0
             Rectangle {
                 height: 3; y: -1.5
-                color: parent.active ? Ui.accentBright : Ui.info
+                color: parent.active ? Ui.pickedBright : Ui.info
                 width: M.screenDistance(parent.start,parent.end)
                 transformOrigin: Item.Left
                 rotation: Math.atan2(parent.end.y-parent.start.y,parent.end.x-parent.start.x)*180/Math.PI
@@ -47,7 +58,7 @@ Item {
             }
             Rectangle {
                 width: 12; height: 12; radius: 6; x: -6; y: -6
-                color: parent.active ? Ui.accent : Ui.info
+                color: parent.active ? Ui.picked : Ui.info
                 border.color: Ui.bg
                 MouseArea {
                     anchors.fill: parent
@@ -104,7 +115,7 @@ Item {
         }
         visible: point.z > 0 && !handlesRoot.anim.playing
         width: 18; height: 18; radius: 9; x:point.x-9; y:point.y-9
-        border.width: 3; border.color: Ui.accentBright
+        border.width: 3; border.color: Ui.pickedBright
         color: Ui.bg
         MouseArea {
             id: mouse

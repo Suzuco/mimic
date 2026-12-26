@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "../ui"
-import "../js/theme.js" as Ui
+import "../theme"
 
 // The first thing a new user sees. The scene behind it is intentionally empty;
 // the chest scene is offered here as a self-contained example project rather
@@ -26,7 +26,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: Ui.alpha("#080A0D", 0.58)
+        color: Ui.alpha(Ui.scrim, 0.58)
     }
 
     MouseArea {
@@ -40,12 +40,13 @@ Item {
         anchors.centerIn: parent
         width: Math.max(0, Math.min(654, root.width - 32))
         height: content.implicitHeight + 54
-        radius: 16
+        radius: Ui.corner(16)
         color: Ui.alpha(Ui.surfaceRaised, 0.97)
         border.width: 1
-        border.color: Ui.alpha("#FFFFFF", 0.10)
+        border.color: Ui.hairlineAt(0.10)
 
         Rectangle {
+            visible: !Ui.cards
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
@@ -98,12 +99,12 @@ Item {
                         objectName: "welcome-" + modelData.key
                         width: (choices.width - (root.actions.length-1)*choices.spacing) / root.actions.length
                         height: 96
-                        radius: 10
+                        radius: Ui.corner(10)
                         color: tileHover.hovered ? Ui.surfaceHover : Ui.surface
                         border.color: tileHover.hovered ? Ui.accent : Ui.borderStrong
                         Behavior on color { ColorAnimation { duration: 100 } }
                         Rectangle {
-                            x: 12; y: 12; width: 30; height: 30; radius: 8
+                            x: 12; y: 12; width: 30; height: 30; radius: Ui.corner(8)
                             color: Ui.accentSoft
                             Icon {
                                 anchors.centerIn: parent
@@ -155,7 +156,7 @@ Item {
                         required property int index
                         width: recent.width - (recent.contentHeight>recent.height ? 12 : 0)
                         height: 42
-                        radius: 5
+                        radius: Ui.corner(5)
                         color: over.hovered ? Ui.surfaceHover : index%2 ? "transparent" : Ui.surface
                         Icon { x:10; anchors.verticalCenter:parent.verticalCenter; name:"file"; color:Ui.accentBright }
                         Column {

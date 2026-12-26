@@ -7,7 +7,7 @@ import Mimic.Core 1.0
 import "ui"
 import "panels"
 import "viewport"
-import "js/theme.js" as Ui
+import "theme"
 import "js/startup.js" as Startup
 import "js/mcptools.js" as McpTools
 import "js/fileformats.js" as FileFormats
@@ -238,7 +238,9 @@ ApplicationWindow {
             RowLayout {
                 id: workspaceRow
                 anchors.fill: parent
-                spacing: 0
+                anchors.leftMargin: Ui.margin
+                anchors.rightMargin: Ui.margin
+                spacing: Ui.gap
 
                 ToolRail {
                     Layout.preferredWidth: 52
@@ -272,8 +274,8 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     columns: window.viewportLayout === "single" ? 1 : 2
-                    rowSpacing: 1
-                    columnSpacing: 1
+                    rowSpacing: Math.max(1, Ui.gap)
+                    columnSpacing: Math.max(1, Ui.gap)
 
                     ScenePane {
                         id: frontPane
@@ -517,7 +519,7 @@ ApplicationWindow {
         visible: !window.captureHidingOverlays && opacity > 0.01
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
-        anchors.topMargin: 96
+        anchors.topMargin: Ui.cards ? 148 : 96
     }
 
     ConfirmDialog {
@@ -553,6 +555,7 @@ ApplicationWindow {
         editor: editor
         mcp: mcp
         onCloseRequested: close()
+        onThemeRequested: function(name) { Ui.choose(name) }
         onResetPanelLayoutRequested: {
             settingsDialog.close()
             window.resetPanelLayout()
